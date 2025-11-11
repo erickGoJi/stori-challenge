@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  stori-challenge:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: stori-challenge
+    environment:
+      SMTP_HOST: sandbox.smtp.mailtrap.io
+      SMTP_PORT: 587
+      SMTP_USER: 246d5e87b94f29
+      SMTP_PASS: 67c0060a46237c
+      SMTP_FROM: test@example.com
+    restart: "no"
+

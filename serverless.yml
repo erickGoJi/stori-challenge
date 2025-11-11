@@ -1,0 +1,57 @@
+service: stori-challenge
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: provided.al2
+  region: us-east-1
+  architecture: arm64
+  memorySize: 128
+  timeout: 10
+  stage: ${opt:stage, 'dev'}
+  stackName: stori-challenge-stack-${self:provider.stage}
+  environment:
+    SMTP_HOST: sandbox.smtp.mailtrap.io
+    SMTP_PORT: 587
+    SMTP_USER: ${env:SMTP_USER}
+    SMTP_PASS: ${env:SMTP_PASS}
+    EMAIL_FROM: stori@challenge.com
+    BUCKET_NAME: stori-challenge-bucket-${self:provider.stage}
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - s3:GetObject
+            - s3:ListBucket
+          Resource:
+            - arn:aws:s3:::${self:provider.environment.BUCKET_NAME}
+            - arn:aws:s3:::${self:provider.environment.BUCKET_NAME}/*
+        - Effect: Allow
+          Action:
+            - ses:SendEmail
+            - ses:SendRawEmail
+          Resource: "*"
+
+package:
+  individually: true
+
+custom:
+  config:
+    stage:
+      dev:
+        aws_account_id: 910837096501
+
+functions:
+  processCSV:
+    handler: bootstrap
+    architecture: arm64
+    description: Process CSV files uploaded to S3 and send email notifications.
+    package:
+      artifact: processCSV.zip
+    events:
+      - s3:
+          bucket: ${self:provider.environment.BUCKET_NAME}
+          event: s3:ObjectCreated:*
+          existing: true

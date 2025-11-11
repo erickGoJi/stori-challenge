@@ -1,0 +1,7 @@
+{
+  "smtp_host": "sandbox.smtp.mailtrap.io",
+  "smtp_port": "587",
+  "smtp_user": "246d5e87b94f29",
+  "smtp_pass": "67c0060a46237c",
+  "smtp_from": "erickgomezlol96@gmail.com"
+}

@@ -1,0 +1,7 @@
+{
+  "smtp_host": "smtp.test.com",
+  "smtp_port": "587",
+  "smtp_user": "testuser",
+  "smtp_pass": "testpass",
+  "smtp_from": "testfrom"
+}
